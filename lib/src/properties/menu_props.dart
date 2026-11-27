@@ -29,6 +29,7 @@ class MenuProps {
   final String? semanticLabel;
   final Color? surfaceTintColor;
   final EdgeInsets? margin;
+  final bool useRootNavigator;
 
   const MenuProps({
     this.align,
@@ -48,5 +49,6 @@ class MenuProps {
     this.semanticLabel,
     this.surfaceTintColor,
     this.margin,
+    this.useRootNavigator = false,
   });
 }

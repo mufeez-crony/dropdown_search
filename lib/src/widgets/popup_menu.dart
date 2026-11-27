@@ -7,8 +7,10 @@ Future<T?> showCustomMenu<T>({
   required MenuProps menuModeProps,
   required RelativeRect position,
   required Widget child,
+  bool useRootNavigator = false,
 }) {
-  final NavigatorState navigator = Navigator.of(context);
+  final NavigatorState navigator =
+      Navigator.of(context, rootNavigator: useRootNavigator);
   return navigator.push(
     _PopupMenuRoute<T>(
       context: context,

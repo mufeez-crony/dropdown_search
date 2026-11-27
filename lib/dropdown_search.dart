@@ -1,6 +1,7 @@
 library dropdown_search;
 
 import 'dart:async';
+
 import 'package:dropdown_search/src/properties/dropdown_props.dart';
 import 'package:dropdown_search/src/properties/infinite_scroll_props.dart';
 import 'package:dropdown_search/src/properties/scroll_props.dart';
@@ -13,25 +14,25 @@ import 'package:flutter/material.dart';
 import 'src/properties/dropdown_suffix_props.dart';
 import 'src/properties/popup_props.dart';
 import 'src/widgets/custom_scroll_view.dart';
-import 'src/widgets/popup_menu.dart';
 import 'src/widgets/dropdown_search_popup.dart';
+import 'src/widgets/popup_menu.dart';
 
 export 'src/properties/bottom_sheet_props.dart';
 export 'src/properties/clear_button_props.dart';
 export 'src/properties/dialog_props.dart';
 export 'src/properties/dropdown_props.dart';
-export 'src/properties/suggested_item_props.dart';
+export 'src/properties/dropdown_suffix_props.dart';
 export 'src/properties/icon_button_props.dart';
+export 'src/properties/infinite_scroll_props.dart';
 export 'src/properties/list_view_props.dart';
 export 'src/properties/menu_props.dart';
 export 'src/properties/modal_bottom_sheet_props.dart';
 export 'src/properties/popup_props.dart';
-export 'src/properties/scrollbar_props.dart';
-export 'src/properties/text_field_props.dart';
-export 'src/properties/infinite_scroll_props.dart';
 export 'src/properties/scroll_props.dart';
+export 'src/properties/scrollbar_props.dart';
+export 'src/properties/suggested_item_props.dart';
+export 'src/properties/text_field_props.dart';
 export 'src/widgets/dropdown_search_popup.dart';
-export 'src/properties/dropdown_suffix_props.dart';
 
 typedef DropdownSearchOnFind<T> = FutureOr<List<T>> Function(
     String filter, LoadProps? loadProps);
@@ -539,9 +540,9 @@ class DropdownSearchState<T> extends State<DropdownSearch<T>> {
     if (menuMaxWidth > 0 && menuMaxWidth < menuWidth) {
       menuWidth = menuMaxWidth;
     }
-    if (widget.mode == Mode.custom && dropdown.size.width < 64) {
+/*    if (widget.mode == Mode.custom && dropdown.size.width < 64) {
       menuWidth = 180;
-    }
+    }*/
 
     if (menuMinHeight > 0) {
       menuHeight = menuMinHeight;
@@ -658,7 +659,11 @@ class DropdownSearchState<T> extends State<DropdownSearch<T>> {
     // Here we get the render object of our physical button, later to get its size & position
     final dropdownObject = context.findRenderObject() as RenderBox;
     // Get the render object of the overlay used in `Navigator` / `MaterialApp`, i.e. screen size reference
-    var overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+
+    var over = Overlay.of(context,
+        rootOverlay: widget.popupProps.menuProps.useRootNavigator);
+
+    var overlay = over.context.findRenderObject() as RenderBox;
 
     return showCustomMenu<T>(
       menuModeProps: widget.popupProps.menuProps,
@@ -666,6 +671,7 @@ class DropdownSearchState<T> extends State<DropdownSearch<T>> {
       position: (widget.popupProps.menuProps.positionCallback ?? _position)(
           dropdownObject, overlay),
       child: _popupWidgetInstance(),
+      useRootNavigator: widget.popupProps.menuProps.useRootNavigator,
     );
   }
 
